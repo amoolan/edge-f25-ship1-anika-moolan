@@ -34,8 +34,21 @@
  */
 // eslint-disable-next-line no-unused-vars
 export function addEntry(entries, text) {
-  // TODO: remove the following line and write your implementation.
-  throw new Error("addEntry() not implemented yet");
+  // TODO: remove the following line and write your implementation. 
+  var trimmedText = text.trim()
+  if (trimmedText.length == 0){
+    throw new Error("Text cannot be empty")
+  } 
+
+  const now = new Date() 
+  const nowString = now.toISOString() 
+
+  const formattedNow = nowString.replace('T', ' ').slice(0, 19) 
+
+  var newObj = { t: formattedNow, v: trimmedText }
+  
+  return [newObj, ...entries];
+
 }
 
 /**
@@ -54,7 +67,12 @@ export function addEntry(entries, text) {
 // eslint-disable-next-line no-unused-vars
 export function deleteEntry(entries, index) {
   // TODO: remove the following line and write your implementation.
-  throw new Error("deleteEntry() not implemented yet");
+  if (!Number.isInteger(index) || index < 1 || index > entries.length) {
+    return entries;
+  }
+
+  entries = entries.filter((_, i) => i !== index - 1);
+  return entries
 }
 
 /**
@@ -74,5 +92,7 @@ export function deleteEntry(entries, index) {
 // eslint-disable-next-line no-unused-vars
 export function searchEntries(entries, query) {
   // TODO: remove the following line and write your implementation.
-  throw new Error("searchEntries() not implemented yet");
+  if (!query) return entries;
+  const q = query.toLowerCase();
+  return entries.filter((e) => e.v.toLowerCase().includes(q));
 }

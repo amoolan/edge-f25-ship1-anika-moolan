@@ -35,6 +35,7 @@ function render(list) {
   while (listEl.firstChild) {
     listEl.removeChild(listEl.firstChild);
   }
+
   // Populate new list
   list.forEach((entry, idx) => {
     const li = document.createElement("li");
@@ -54,11 +55,12 @@ function render(list) {
     li.appendChild(textSpan);
     li.appendChild(delBtn);
     listEl.appendChild(li);
+
   });
   // TODO (baseline): Update stats to reflect the displayed list instead of full entries
   // Replace 'entries' below with 'list' parameter to show filtered stats
-  const count = entries.length;
-  const avg = meanLength(entries.map((e) => e.v));
+  const count = list.length;
+  const avg = meanLength(list.map((e) => e.v));
   statsEl.textContent = `Count: ${count} | Mean length: ${avg.toFixed(2)} chars`;
 }
 
@@ -119,9 +121,12 @@ listEl.addEventListener("click", (event) => {
 let debounceTimer = null;
 
 searchInput.addEventListener("input", () => {
-  // TODO: Clear any existing timer
-  // TODO: Set a new timer to filter and render after 300ms delay
-  // Hint: Use setTimeout and call searchEntries() then render()
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => {
+    const q = searchInput.value;
+    const list = q ? searchEntries(entries, q) : entries;
+    render(list);
+  }, 300);
 });
 
 // TODO (hard mode): Add keyboard shortcuts.
@@ -141,7 +146,8 @@ document.addEventListener("keydown", (event) => {
 
   // TODO: Handle Escape - clear search box and restore full list
   if (key === "Escape") {
-    // Your code here
+    searchInput.value = ""; 
+    render(entries);
   }
 
   // TODO: Handle Ctrl/Cmd+Backspace - clear all entries with confirmation
